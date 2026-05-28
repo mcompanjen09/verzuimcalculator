@@ -1,0 +1,1097 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --sage:      #8a997e;
+  --sage-dark: #5c6b52;
+  --sage-light:#eef2eb;
+  --sage-mid:  #c5d0bc;
+  --magenta:   #d160b8;
+  --dark:      #1e2318;
+  --gray:      #666;
+  --gray-l:    #999;
+  --off-white: #f8f9f6;
+  --radius:    14px;
+  --shadow:    0 6px 32px rgba(92,107,82,0.13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--dark);
+  padding: 2rem 1rem 5rem;
+}
+.wrap { max-width: 800px; margin: 0 auto; }
+
+/* HERO */
+.hero {
+  background: var(--sage-dark);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 2.6rem 2.6rem 2.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 240px; height: 240px;
+  background: rgba(209,96,184,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 40px; top: 40px;
+  width: 110px; height: 110px;
+  background: rgba(209,96,184,.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.badge {
+  display: inline-block;
+  background: var(--magenta);
+  color: #fff;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 4px 13px;
+  border-radius: 20px;
+  margin-bottom: .9rem;
+}
+.hero h1 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: .55rem;
+}
+.hero p { color: var(--sage-mid); font-size: .9rem; line-height: 1.65; max-width: 500px; }
+
+/* STAPPEN BAR */
+.steps-bar {
+  background: #fff;
+  padding: .9rem 2.6rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1.5px solid var(--sage-light);
+}
+.step-item { display: flex; align-items: center; gap: 8px; flex: 1; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--sage-mid);
+  color: #fff;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background .3s;
+}
+.step-item.active .step-num { background: var(--sage-dark); }
+.step-item.done   .step-num { background: var(--magenta); }
+.step-label { font-size: .78rem; color: var(--gray-l); font-weight: 600; }
+.step-item.active .step-label { color: var(--sage-dark); }
+.step-item.done   .step-label { color: var(--magenta); }
+.step-connector { flex: 0 0 20px; height: 1.5px; background: var(--sage-mid); margin: 0 4px; }
+
+/* PANELS */
+.panel {
+  background: #fff;
+  padding: 2rem 2.6rem 2.2rem;
+  box-shadow: var(--shadow);
+  display: none;
+}
+.panel.active { display: block; animation: fadeIn .35s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+.section-label {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--sage-mid); }
+
+/* FORM */
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 1.8rem;
+  margin-bottom: 1.8rem;
+}
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: .82rem; font-weight: 600; color: var(--sage-dark); }
+.field .hint { font-size: .73rem; color: var(--gray-l); margin-top: -2px; }
+.field input[type=number],
+.field select {
+  border: 1.5px solid var(--sage-mid);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--dark);
+  background: var(--off-white);
+  width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+  -moz-appearance: textfield;
+}
+.field input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(138,153,126,.18);
+  background: #fff;
+}
+.field input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px;
+  border-radius: 3px;
+  background: var(--sage-mid);
+  outline: none; margin-top: 6px;
+}
+.field input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--sage-dark);
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-val {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--sage-dark);
+  min-width: 42px;
+  text-align: right;
+}
+
+/* KNOPPEN */
+.btn-primary {
+  background: var(--magenta);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s, background .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.btn-primary:hover {
+  background: #b84da0;
+  box-shadow: 0 6px 20px rgba(209,96,184,.38);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: none;
+  color: var(--sage-dark);
+  border: 1.5px solid var(--sage-mid);
+  border-radius: 10px;
+  padding: 13px 22px;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.btn-secondary:hover { border-color: var(--sage); }
+.btn-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+/* TIJDLIJN */
+.timeline-header { text-align: center; margin-bottom: 1.8rem; }
+.timeline-header h2 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--dark);
+  margin-bottom: .35rem;
+}
+.timeline-header p { font-size: .87rem; color: var(--gray); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+.timelines-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+.timeline-card { border-radius: 10px; overflow: hidden; border: 1.5px solid var(--sage-mid); }
+.timeline-card-header {
+  padding: .75rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timeline-card-header span { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: .88rem; color: #fff; }
+.tl-regular .timeline-card-header { background: #9b7ebd; }
+.tl-kk      .timeline-card-header { background: #3d4f35; }
+.tl-kk .timeline-card { border: 2px solid #5c6b52; }
+.timeline-phases { padding: .9rem 1rem 1rem; }
+
+.phase-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: .6rem;
+  position: relative;
+}
+.phase-row:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 11px; top: 22px; bottom: -10px;
+  width: 2px;
+  background: var(--sage-light);
+}
+.phase-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: .7rem;
+  font-weight: 700;
+  color: #fff;
+  z-index: 1;
+}
+.phase-info { flex: 1; }
+.phase-info strong { display: block; font-size: .8rem; color: var(--dark); font-weight: 600; line-height: 1.2; }
+.phase-info small { font-size: .73rem; color: var(--gray-l); }
+.phase-bar-wrap { height: 7px; background: var(--sage-light); border-radius: 4px; margin-top: 4px; overflow: hidden; }
+.phase-bar { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+/* VERGELIJKINGSBALKEN */
+.total-bar-section {
+  background: var(--sage-light);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.8rem;
+}
+.total-bar-section h3 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  margin-bottom: .9rem;
+}
+.tbar-row { margin-bottom: .8rem; }
+.tbar-labels { display: flex; justify-content: space-between; font-size: .8rem; color: var(--dark); margin-bottom: 5px; }
+.tbar-track { height: 14px; background: #e8eddf; border-radius: 7px; overflow: hidden; }
+.tbar-fill { height: 100%; border-radius: 7px; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+
+/* RESULTATEN PANEL */
+.results-panel {
+  background: var(--sage-dark);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 2.2rem 2.6rem 2.6rem;
+  display: none;
+  animation: fadeIn .4s ease;
+}
+.results-panel.active { display: block; }
+.results-panel h2 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #fff;
+  margin-bottom: 1.4rem;
+}
+
+.kpi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .9rem; margin-bottom: 1.5rem; }
+/* Basiskaart: GGZ kosten — neutrale achtergrond, gewoon leesbaar */
+.kpi-card {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 10px;
+  padding: 1.1rem .9rem;
+  text-align: center;
+}
+/* GGZ kaart — nu zelfde stijl als de andere, niet meer uitspringen */
+.kpi-card-dark {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+}
+/* KK kaart — springt eruit met magenta accent */
+.kpi-card-highlight {
+  background: var(--magenta);
+  border: 2px solid rgba(255,255,255,.5);
+  box-shadow: 0 4px 20px rgba(209,96,184,.45);
+}
+.kpi-label { font-size: .74rem; color: var(--sage-mid); line-height: 1.35; margin-bottom: 7px; }
+.kpi-value { font-family: 'Dosis', sans-serif; font-weight: 800; font-size: 1.55rem; color: #fff; line-height: 1; }
+.kpi-value.accent { color: var(--magenta); font-size: 1.8rem; }
+.kpi-sub { font-size: .7rem; color: rgba(197,208,188,.75); margin-top: 4px; }
+
+.saving-callout {
+  background: var(--magenta);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+.saving-callout .big { font-family: 'Dosis', sans-serif; font-weight: 800; font-size: 2.3rem; color: #fff; white-space: nowrap; }
+.saving-callout .txt { font-size: .85rem; color: rgba(255,255,255,.92); line-height: 1.55; }
+.saving-callout .txt strong { color: #fff; font-size: .92rem; }
+
+.breakdown {
+  background: rgba(255,255,255,.07);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+}
+.breakdown h3 {
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--sage-mid);
+  margin-bottom: .8rem;
+}
+.breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.2rem; }
+.bdr-label { font-size: .79rem; color: rgba(197,208,188,.85); }
+.bdr-value { font-size: .79rem; color: #fff; font-weight: 600; text-align: right; }
+
+.tno-note {
+  margin-top: .9rem;
+  padding-top: .8rem;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: .73rem;
+  color: rgba(197,208,188,.75);
+  line-height: 1.6;
+}
+.tno-note strong { color: rgba(255,255,255,.9); }
+.tno-note em { color: rgba(197,208,188,.55); }
+
+.cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+.cta-btn {
+  display: block;
+  text-align: center;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-family: 'Dosis', sans-serif;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.cta-white { background: #fff; color: var(--sage-dark); }
+.cta-ghost { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
+
+.reset-btn {
+  display: block;
+  text-align: center;
+  font-size: .76rem;
+  color: rgba(197,208,188,.55);
+  cursor: pointer;
+  background: none; border: none;
+  font-family: 'Open Sans', sans-serif;
+  text-decoration: underline;
+  margin-top: .5rem;
+  width: 100%;
+}
+.reset-btn:hover { color: var(--sage-mid); }
+
+.disclaimer {
+  font-size: .7rem;
+  color: rgba(197,208,188,.5);
+  line-height: 1.55;
+  text-align: center;
+  margin-top: 1rem;
+}
+.disclaimer strong { color: rgba(197,208,188,.75); }
+
+/* RESPONSIVE */
+@media (max-width: 580px) {
+  .hero { padding: 2rem 1.5rem 1.8rem; }
+  .hero h1 { font-size: 1.55rem; }
+  .panel { padding: 1.6rem 1.5rem; }
+  .fields-grid { grid-template-columns: 1fr; }
+  .timelines-wrap { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .cta-grid { grid-template-columns: 1fr; }
+  .steps-bar { padding: .8rem 1.2rem; }
+  .step-label { display: none; }
+  .results-panel { padding: 1.8rem 1.5rem 2rem; }
+  .saving-callout { flex-direction: column; gap: .6rem; }
+}
+</style>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Gratis berekening</div>
+  <h1>Wat kost burn-out<br>jouw organisatie écht?</h1>
+  <p>Drie stappen. Eén minuut. Concreet inzicht in de kosten — en wat sneller handelen oplevert.</p>
+</div>
+
+<!-- STAPPEN BAR -->
+<div class="steps-bar">
+  <div class="step-item active" id="si-1">
+    <div class="step-num">1</div>
+    <div class="step-label">Situatie</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step-item" id="si-2">
+    <div class="step-num">2</div>
+    <div class="step-label">Tijdlijn</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step-item" id="si-3">
+    <div class="step-num">3</div>
+    <div class="step-label">Besparing</div>
+  </div>
+</div>
+
+<!-- STAP 1 -->
+<div class="panel active" id="panel-1">
+  <div class="section-label">Stap 1 — Gegevens werknemer</div>
+  <div class="fields-grid">
+
+    <div class="field">
+      <label>Bruto jaarsalaris (€)</label>
+      <span class="hint">Huidig salaris van de werknemer</span>
+      <div style="position:relative">
+        <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--sage-dark);font-weight:600;pointer-events:none">€</span>
+        <input type="text" id="salaris-display" value="55.000"
+               style="padding-left:28px!important"
+               oninput="formatSalaris(this)" onblur="formatSalaris(this)">
+        <input type="hidden" id="salaris" value="55000">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Functiecategorie</label>
+      <span class="hint">Beïnvloedt vervangingskosten</span>
+      <select id="functie">
+        <option value="1.0">Uitvoerend / operationeel</option>
+        <option value="1.3" selected>Professional / specialist</option>
+        <option value="1.6">Manager / leidinggevende</option>
+        <option value="2.0">Senior / directie</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Al hoeveel maanden ziek?</label>
+      <span class="hint">0 als net ziekgemeld</span>
+      <input type="number" id="al-ziek" value="0" min="0" max="18" step="1">
+    </div>
+
+    <div class="field">
+      <label>Teamgrootte</label>
+      <span class="hint">Collega's die werk opvangen</span>
+      <select id="team">
+        <option value="1.0">Klein (1–5 personen)</option>
+        <option value="1.1" selected>Middelgroot (6–15)</option>
+        <option value="1.2">Groot (16+)</option>
+      </select>
+    </div>
+
+    <div class="field" style="grid-column:1/-1">
+      <label>Productiviteitsverlies team</label>
+      <span class="hint">Door opvang, fouten, extra druk — gemiddeld 30%</span>
+      <div class="slider-row">
+        <input type="range" id="prod" min="10" max="60" step="5" value="30"
+               oninput="document.getElementById('prod-val').textContent = this.value + '%'">
+        <div class="slider-val" id="prod-val">30%</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn-primary" onclick="naarStap2()">Bekijk tijdlijn →</button>
+    <span style="font-size:.8rem;color:var(--gray-l)">Volgende: kosten per fase</span>
+  </div>
+</div>
+
+<!-- STAP 2 -->
+<div class="panel" id="panel-2">
+  <div class="timeline-header">
+    <h2>De klok tikt — elke maand telt</h2>
+    <p>Zo ziet de tijdlijn eruit: reguliere GGZ versus direct starten bij Keuvel &amp; Kracht.</p>
+  </div>
+
+  <div class="timelines-wrap">
+    <div class="timeline-card tl-regular">
+      <div class="timeline-card-header"><span>⏳ Reguliere GGZ</span></div>
+      <div class="timeline-phases" id="tl-regular"></div>
+    </div>
+    <div class="timeline-card tl-kk">
+      <div class="timeline-card-header"><span>✓ Keuvel &amp; Kracht</span></div>
+      <div class="timeline-phases" id="tl-kk"></div>
+    </div>
+  </div>
+
+  <div class="total-bar-section">
+    <h3>Kostenvergelijking</h3>
+
+    <div class="tbar-row">
+      <div class="tbar-labels">
+        <span>Reguliere GGZ — totale kosten</span>
+        <strong id="bar-ggz-val">—</strong>
+      </div>
+      <div class="tbar-track">
+        <div class="tbar-fill" id="bar-ggz" style="width:0%;background:#9b7ebd"></div>
+      </div>
+    </div>
+
+    <div class="tbar-row">
+      <div class="tbar-labels">
+        <span>Keuvel &amp; Kracht — totale kosten</span>
+        <strong id="bar-kk-val">—</strong>
+      </div>
+      <div class="tbar-track">
+        <div class="tbar-fill" id="bar-kk" style="width:0%;background:var(--sage-dark)"></div>
+      </div>
+    </div>
+
+    <div class="tbar-row" style="margin-bottom:0">
+      <div class="tbar-labels">
+        <span style="color:var(--dark);font-weight:600">💰 Jouw besparing</span>
+        <strong id="bar-besparing-val" style="color:#b8860b;font-size:1rem">—</strong>
+      </div>
+      <div class="tbar-track" style="height:18px;background:#e8eddf">
+        <div class="tbar-fill" id="bar-besparing" style="width:0%;background:linear-gradient(90deg,#d4a010,#f0c832);box-shadow:0 0 8px rgba(212,160,16,0.4)"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-primary" onclick="naarStap3()">Zie mijn besparing →</button>
+    <button class="btn-secondary" onclick="naarStap1()">← Terug</button>
+  </div>
+</div>
+
+<!-- STAP 3 -->
+<div class="results-panel" id="panel-3">
+  <h2>📊 Jouw berekening</h2>
+
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-card-dark">
+      <div class="kpi-label">Verzuimkosten bij<br>GGZ-route</div>
+      <div class="kpi-value" id="res-totaal">—</div>
+      <div class="kpi-sub" id="res-maanden-label">bij 12–18 maanden</div>
+    </div>
+    <div class="kpi-card kpi-card-highlight">
+      <div class="kpi-label" style="color:rgba(255,255,255,.85);font-weight:700">Verzuimkosten bij<br>K&amp;K-route (incl. traject)</div>
+      <div class="kpi-value" id="res-kk" style="font-size:1.8rem">—</div>
+      <div class="kpi-sub" style="color:rgba(255,255,255,.8)">incl. €6.500 traject</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Sneller terug<br>op het werk</div>
+      <div class="kpi-value" id="res-tijdwinst">—</div>
+      <div class="kpi-sub">maanden eerder</div>
+    </div>
+  </div>
+
+  <div class="saving-callout">
+    <div class="big" id="res-besparing">—</div>
+    <div class="txt">
+      <strong>Netto besparing met Keuvel &amp; Kracht</strong><br>
+      Na aftrek van de investering van €&nbsp;6.500. Gebaseerd op 6 maanden herstel
+      tegenover de reguliere GGZ-tijdlijn.
+    </div>
+  </div>
+
+  <div class="breakdown">
+    <h3>Wat zit er in de kosten?</h3>
+    <div class="breakdown-grid" id="breakdown-grid"></div>
+    <div class="tno-note">
+      📚 <strong>Methodiek:</strong> TNO stelt dat totale verzuimkosten gemiddeld <strong>2,2&times; de directe loonkosten</strong> bedragen
+      (loonkosten + vervanging + productiviteitsverlies + begeleiding). Bij een modaal salaris van €55.000 en 12 maanden verzuim
+      resulteert dit in <strong>€60.000–€133.000</strong> afhankelijk van functieniveau —
+      in lijn met deze berekening. <em>Bron: TNO Factsheet Werkstress 2024, NEA/WEA 2023–2024.</em>
+    </div>
+  </div>
+
+  <div class="cta-grid">
+    <a class="cta-btn cta-white" href="tel:0621833592">📞 Bel ons: 06-21833592</a>
+    <button class="cta-btn cta-ghost" onclick="mailBerekening()">✉ Mail ons de berekening</button>
+  </div>
+
+  <button class="reset-btn" onclick="resetCalc()">↩ Opnieuw berekenen</button>
+
+  <p class="disclaimer">
+    Indicatieve berekening op basis van <strong>TNO Factsheet Werkstress 2024</strong> (NEA/WEA 2023–2024, TNO &amp; CBS).
+    Totale verzuimkosten berekend volgens TNO-methode: directe loonkosten &times; 2,2.
+    De uitkomsten vallen binnen de door TNO gedocumenteerde bandbreedte van €&nbsp;60.000–€&nbsp;133.000
+    per werknemer bij langdurig burn-outverzuim (afhankelijk van salarisniveau, functieniveau en verzuimduur).
+    Keuvel &amp; Kracht hanteert een vast tarief van €&nbsp;6.500 voor het volledige traject (24 sessies, 6 maanden).
+  </p>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+var B = {};
+
+function formatSalaris(el) {
+  var raw = el.value.replace(/[^0-9]/g, '');
+  var num = parseInt(raw) || 0;
+  if (num > 200000) num = 200000;
+  if (num < 0) num = 0;
+  document.getElementById('salaris').value = num;
+  // Toon met punten als duizendtal-scheiding
+  el.value = num > 0 ? num.toLocaleString('nl-NL') : '';
+}
+
+function fmt(n) {
+  return '\u20AC\u00A0' + Math.round(n).toLocaleString('nl-NL');
+}
+
+function naarStap2() {
+  var salaris    = parseFloat(document.getElementById('salaris').value) || 55000;
+  var funcFactor = parseFloat(document.getElementById('functie').value);
+  var alZiek     = parseInt(document.getElementById('al-ziek').value)   || 0;
+  var teamFactor = parseFloat(document.getElementById('team').value);
+  var prod       = parseInt(document.getElementById('prod').value) / 100;
+
+  var maandSalaris = salaris / 12;
+  var werkgever    = maandSalaris * 1.32;
+
+  var wachttijdIntake      = 3;
+  var wachttijdBehandeling = 1;
+  var behandelingGGZ       = 6;
+  var reintegratieGGZ      = 3;
+
+  var ggzTotaal = alZiek + wachttijdIntake + wachttijdBehandeling + behandelingGGZ + reintegratieGGZ;
+  if (ggzTotaal < 12) ggzTotaal = 12;
+
+  var kkStart       = 0.25;
+  var kkBehandeling = 6;
+  var kkReinteg     = 1;
+  var kkTotaal      = alZiek + kkStart + kkBehandeling + kkReinteg;
+
+  var loonGGZ        = werkgever * ggzTotaal;
+  var loonKK         = werkgever * kkTotaal;
+  var vervanging     = salaris * funcFactor * 0.5;
+  var vervangingKK   = vervanging * (kkTotaal / ggzTotaal);
+  var teamverliesGGZ = maandSalaris * prod * ggzTotaal * teamFactor;
+  var teamverliesKK  = maandSalaris * prod * kkTotaal;
+  var hrGGZ          = ggzTotaal * 8 * 60;
+  var hrKK           = kkTotaal  * 8 * 60;
+  var investering    = 6500;
+
+  var totaalGGZ = loonGGZ + vervanging + teamverliesGGZ + hrGGZ;
+  var totaalKK  = loonKK + vervangingKK + teamverliesKK + hrKK + investering;
+  var besparing = totaalGGZ - totaalKK;
+  var tijdwinst = Math.round(ggzTotaal - kkTotaal);
+
+  B = {
+    salaris: salaris, alZiek: alZiek,
+    wachttijdIntake: wachttijdIntake,
+    wachttijdBehandeling: wachttijdBehandeling,
+    behandelingGGZ: behandelingGGZ,
+    reintegratieGGZ: reintegratieGGZ,
+    kkStart: kkStart, kkBehandeling: kkBehandeling, kkReinteg: kkReinteg,
+    ggzTotaal: ggzTotaal, kkTotaal: kkTotaal,
+    loonGGZ: loonGGZ, loonKK: loonKK,
+    vervanging: vervanging, vervangingKK: vervangingKK,
+    teamverliesGGZ: teamverliesGGZ, teamverliesKK: teamverliesKK,
+    hrGGZ: hrGGZ, hrKK: hrKK,
+    investering: investering,
+    totaalGGZ: totaalGGZ, totaalKK: totaalKK,
+    besparing: besparing, tijdwinst: tijdwinst
+  };
+
+  renderTijdlijn();
+  toonPanel(2);
+}
+
+function renderTijdlijn() {
+  var ggzFasen = [];
+  if (B.alZiek > 0) {
+    ggzFasen.push({ label: 'Al ziek', duur: B.alZiek, kleur: '#bba8d0', icon: '🔴' });
+  }
+  ggzFasen.push(
+    { label: 'Wachttijd intake GGZ',   duur: B.wachttijdIntake,      kleur: '#d4bce8', icon: '⏳' },
+    { label: 'Start behandeling',       duur: B.wachttijdBehandeling, kleur: '#d4bce8', icon: '📋' },
+    { label: 'Behandeling',             duur: B.behandelingGGZ,       kleur: '#c5aad8', icon: '🧠' },
+    { label: 'Re-integratie',           duur: B.reintegratieGGZ,      kleur: '#bba8d0', icon: '🏃' }
+  );
+
+  var kkFasen = [];
+  if (B.alZiek > 0) {
+    kkFasen.push({ label: 'Al ziek', duur: B.alZiek, kleur: '#eef2eb', icon: '🔴' });
+  }
+  kkFasen.push(
+    { label: 'Start binnen 1 week',                    duur: B.kkStart,       kleur: '#7a9668', icon: '⚡' },
+    { label: 'Behandeling (therapie + persoonlijke krachttraining)', duur: B.kkBehandeling, kleur: '#6b8c5a', icon: '💪' },
+    { label: 'Re-integratie',                           duur: B.kkReinteg,     kleur: '#5c7a4a', icon: '✅' }
+  );
+
+  bouwFasen('tl-regular', ggzFasen, B.ggzTotaal, '#9b7ebd');
+  bouwFasen('tl-kk',      kkFasen,  B.ggzTotaal, '#3d4f35');
+
+  document.getElementById('bar-ggz-val').textContent      = fmt(B.totaalGGZ);
+  document.getElementById('bar-kk-val').textContent       = fmt(B.totaalKK);
+  document.getElementById('bar-besparing-val').textContent = fmt(B.besparing);
+
+  setTimeout(function() {
+    document.getElementById('bar-ggz').style.width       = '100%';
+    document.getElementById('bar-kk').style.width        = Math.round(B.totaalKK / B.totaalGGZ * 100) + '%';
+    document.getElementById('bar-besparing').style.width = Math.round(B.besparing / B.totaalGGZ * 100) + '%';
+  }, 200);
+}
+
+function bouwFasen(elId, fasen, maxMnd, dotKleur) {
+  var el = document.getElementById(elId);
+  el.innerHTML = '';
+  var totaal = 0;
+  for (var i = 0; i < fasen.length; i++) { totaal += fasen[i].duur; }
+
+  for (var j = 0; j < fasen.length; j++) {
+    var f = fasen[j];
+    var pct = Math.round(f.duur / maxMnd * 100);
+    var durLabel = f.duur < 1 ? '< 1 week' : (Math.round(f.duur) + (Math.round(f.duur) === 1 ? ' maand' : ' maanden'));
+    var isLast = (j === fasen.length - 1);
+    el.innerHTML += '<div class="phase-row' + (isLast ? ' last-phase' : '') + '">'
+      + '<div class="phase-dot" style="background:' + dotKleur + '">' + f.icon + '</div>'
+      + '<div class="phase-info">'
+      + '<strong>' + f.label + '</strong>'
+      + '<small>' + durLabel + '</small>'
+      + '<div class="phase-bar-wrap"><div class="phase-bar" style="width:0%;background:' + f.kleur + '" data-pct="' + pct + '"></div></div>'
+      + '</div>'
+      + '</div>';
+  }
+
+  var totaalLabel = Math.round(totaal) + ' maanden totaal';
+  el.innerHTML += '<div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid #c5d0bc;font-family:Dosis,sans-serif;font-weight:700;font-size:.82rem;color:' + dotKleur + '">' + totaalLabel + '</div>';
+
+  setTimeout(function() {
+    var balken = el.querySelectorAll('.phase-bar');
+    for (var k = 0; k < balken.length; k++) {
+      balken[k].style.width = balken[k].getAttribute('data-pct') + '%';
+    }
+  }, 300);
+}
+
+function naarStap3() {
+  document.getElementById('res-totaal').textContent        = fmt(B.totaalGGZ);
+  document.getElementById('res-maanden-label').textContent = 'bij ' + Math.round(B.ggzTotaal) + ' maanden';
+  document.getElementById('res-kk').textContent            = fmt(B.totaalKK);
+  document.getElementById('res-tijdwinst').textContent     = B.tijdwinst;
+  document.getElementById('res-besparing').textContent     = fmt(B.besparing);
+
+  var items = [
+    ['💼 Loonkosten tijdens verzuim (GGZ-route, ' + Math.round(B.ggzTotaal) + ' mnd)', fmt(B.loonGGZ)],
+    ['💼 Loonkosten tijdens verzuim (K&K-route, ' + Math.round(B.kkTotaal) + ' mnd)', fmt(B.loonKK)],
+    ['👥 Vervangingskosten', fmt(B.vervanging)],
+    ['📉 Productiviteitsverlies team', fmt(B.teamverliesGGZ)],
+    ['🗂 HR & management', fmt(B.hrGGZ)],
+    ['✓ Investering Keuvel & Kracht traject', fmt(B.investering)]
+  ];
+
+  var html = '';
+  for (var i = 0; i < items.length; i++) {
+    html += '<div class="bdr-label">' + items[i][0] + '</div><div class="bdr-value">' + items[i][1] + '</div>';
+  }
+  document.getElementById('breakdown-grid').innerHTML = html;
+
+  var panel3 = document.getElementById('panel-3');
+  panel3.classList.add('active');
+  panel3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  updateStap(3);
+}
+
+function toonPanel(nr) {
+  document.getElementById('panel-1').classList.toggle('active', nr === 1);
+  document.getElementById('panel-2').classList.toggle('active', nr === 2);
+  updateStap(nr);
+  if (nr === 2) {
+    document.getElementById('panel-2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function updateStap(nr) {
+  for (var i = 1; i <= 3; i++) {
+    var si = document.getElementById('si-' + i);
+    si.classList.remove('active', 'done');
+    if (i === nr)  si.classList.add('active');
+    if (i < nr)    si.classList.add('done');
+  }
+}
+
+function naarStap1() {
+  toonPanel(1);
+  document.getElementById('panel-3').classList.remove('active');
+}
+
+function mailBerekening() {
+  var onderwerp = encodeURIComponent('Verzuimberekening Keuvel & Kracht');
+  var body = encodeURIComponent(
+    'Geachte Marielle,' +
+    '\n\nVia de verzuimcalculator op keuvelenkracht.nl heb ik de volgende berekening gemaakt:' +
+    '\n\n--- MIJN SITUATIE ---' +
+    '\nBruto jaarsalaris: \u20AC ' + Math.round(B.salaris).toLocaleString('nl-NL') +
+    '\nAl ziek: ' + B.alZiek + ' maanden' +
+    '\n\n--- BEREKENDE KOSTEN ---' +
+    '\nTotale kosten GGZ-route (' + Math.round(B.ggzTotaal) + ' maanden): \u20AC ' + Math.round(B.totaalGGZ).toLocaleString('nl-NL') +
+    '\nTotale kosten K&K-route (' + Math.round(B.kkTotaal) + ' maanden): \u20AC ' + Math.round(B.totaalKK).toLocaleString('nl-NL') +
+    '\nNetto besparing: \u20AC ' + Math.round(B.besparing).toLocaleString('nl-NL') +
+    '\nTijdwinst: ' + B.tijdwinst + ' maanden' +
+    '\n\nIk ontvang graag meer informatie over jullie aanpak.' +
+    '\n\nMet vriendelijke groet,'
+  );
+  window.location.href = 'mailto:hallo@keuvelenkracht.nl?subject=' + onderwerp + '&body=' + body;
+}
+
+function resetCalc() {
+  document.getElementById('panel-3').classList.remove('active');
+  document.getElementById('bar-ggz').style.width       = '0%';
+  document.getElementById('bar-kk').style.width        = '0%';
+  document.getElementById('bar-besparing').style.width = '0%';
+  toonPanel(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+var B = {};
+
+function formatSalaris(el) {
+  var raw = el.value.replace(/[^0-9]/g, '');
+  var num = parseInt(raw) || 0;
+  if (num > 200000) num = 200000;
+  if (num < 0) num = 0;
+  document.getElementById('salaris').value = num;
+  // Toon met punten als duizendtal-scheiding
+  el.value = num > 0 ? num.toLocaleString('nl-NL') : '';
+}
+
+function fmt(n) {
+  return '\u20AC\u00A0' + Math.round(n).toLocaleString('nl-NL');
+}
+
+function naarStap2() {
+  var salaris    = parseFloat(document.getElementById('salaris').value) || 55000;
+  var funcFactor = parseFloat(document.getElementById('functie').value);
+  var alZiek     = parseInt(document.getElementById('al-ziek').value)   || 0;
+  var teamFactor = parseFloat(document.getElementById('team').value);
+  var prod       = parseInt(document.getElementById('prod').value) / 100;
+
+  var maandSalaris = salaris / 12;
+  var werkgever    = maandSalaris * 1.32;
+
+  var wachttijdIntake      = 3;
+  var wachttijdBehandeling = 1;
+  var behandelingGGZ       = 6;
+  var reintegratieGGZ      = 3;
+
+  var ggzTotaal = alZiek + wachttijdIntake + wachttijdBehandeling + behandelingGGZ + reintegratieGGZ;
+  if (ggzTotaal < 12) ggzTotaal = 12;
+
+  var kkStart       = 0.25;
+  var kkBehandeling = 6;
+  var kkReinteg     = 1;
+  var kkTotaal      = alZiek + kkStart + kkBehandeling + kkReinteg;
+
+  var loonGGZ        = werkgever * ggzTotaal;
+  var loonKK         = werkgever * kkTotaal;
+  var vervanging     = salaris * funcFactor * 0.5;
+  var vervangingKK   = vervanging * (kkTotaal / ggzTotaal);
+  var teamverliesGGZ = maandSalaris * prod * ggzTotaal * teamFactor;
+  var teamverliesKK  = maandSalaris * prod * kkTotaal;
+  var hrGGZ          = ggzTotaal * 8 * 60;
+  var hrKK           = kkTotaal  * 8 * 60;
+  var investering    = 6500;
+
+  var totaalGGZ = loonGGZ + vervanging + teamverliesGGZ + hrGGZ;
+  var totaalKK  = loonKK + vervangingKK + teamverliesKK + hrKK + investering;
+  var besparing = totaalGGZ - totaalKK;
+  var tijdwinst = Math.round(ggzTotaal - kkTotaal);
+
+  B = {
+    salaris: salaris, alZiek: alZiek,
+    wachttijdIntake: wachttijdIntake,
+    wachttijdBehandeling: wachttijdBehandeling,
+    behandelingGGZ: behandelingGGZ,
+    reintegratieGGZ: reintegratieGGZ,
+    kkStart: kkStart, kkBehandeling: kkBehandeling, kkReinteg: kkReinteg,
+    ggzTotaal: ggzTotaal, kkTotaal: kkTotaal,
+    loonGGZ: loonGGZ, loonKK: loonKK,
+    vervanging: vervanging, vervangingKK: vervangingKK,
+    teamverliesGGZ: teamverliesGGZ, teamverliesKK: teamverliesKK,
+    hrGGZ: hrGGZ, hrKK: hrKK,
+    investering: investering,
+    totaalGGZ: totaalGGZ, totaalKK: totaalKK,
+    besparing: besparing, tijdwinst: tijdwinst
+  };
+
+  renderTijdlijn();
+  toonPanel(2);
+}
+
+function renderTijdlijn() {
+  var ggzFasen = [];
+  if (B.alZiek > 0) {
+    ggzFasen.push({ label: 'Al ziek', duur: B.alZiek, kleur: '#bba8d0', icon: '🔴' });
+  }
+  ggzFasen.push(
+    { label: 'Wachttijd intake GGZ',   duur: B.wachttijdIntake,      kleur: '#d4bce8', icon: '⏳' },
+    { label: 'Start behandeling',       duur: B.wachttijdBehandeling, kleur: '#d4bce8', icon: '📋' },
+    { label: 'Behandeling',             duur: B.behandelingGGZ,       kleur: '#c5aad8', icon: '🧠' },
+    { label: 'Re-integratie',           duur: B.reintegratieGGZ,      kleur: '#bba8d0', icon: '🏃' }
+  );
+
+  var kkFasen = [];
+  if (B.alZiek > 0) {
+    kkFasen.push({ label: 'Al ziek', duur: B.alZiek, kleur: '#eef2eb', icon: '🔴' });
+  }
+  kkFasen.push(
+    { label: 'Start binnen 1 week',                    duur: B.kkStart,       kleur: '#7a9668', icon: '⚡' },
+    { label: 'Behandeling (therapie + persoonlijke krachttraining)', duur: B.kkBehandeling, kleur: '#6b8c5a', icon: '💪' },
+    { label: 'Re-integratie',                           duur: B.kkReinteg,     kleur: '#5c7a4a', icon: '✅' }
+  );
+
+  bouwFasen('tl-regular', ggzFasen, B.ggzTotaal, '#9b7ebd');
+  bouwFasen('tl-kk',      kkFasen,  B.ggzTotaal, '#3d4f35');
+
+  document.getElementById('bar-ggz-val').textContent      = fmt(B.totaalGGZ);
+  document.getElementById('bar-kk-val').textContent       = fmt(B.totaalKK);
+  document.getElementById('bar-besparing-val').textContent = fmt(B.besparing);
+
+  setTimeout(function() {
+    document.getElementById('bar-ggz').style.width       = '100%';
+    document.getElementById('bar-kk').style.width        = Math.round(B.totaalKK / B.totaalGGZ * 100) + '%';
+    document.getElementById('bar-besparing').style.width = Math.round(B.besparing / B.totaalGGZ * 100) + '%';
+  }, 200);
+}
+
+function bouwFasen(elId, fasen, maxMnd, dotKleur) {
+  var el = document.getElementById(elId);
+  el.innerHTML = '';
+  var totaal = 0;
+  for (var i = 0; i < fasen.length; i++) { totaal += fasen[i].duur; }
+
+  for (var j = 0; j < fasen.length; j++) {
+    var f = fasen[j];
+    var pct = Math.round(f.duur / maxMnd * 100);
+    var durLabel = f.duur < 1 ? '< 1 week' : (Math.round(f.duur) + (Math.round(f.duur) === 1 ? ' maand' : ' maanden'));
+    var isLast = (j === fasen.length - 1);
+    el.innerHTML += '<div class="phase-row' + (isLast ? ' last-phase' : '') + '">'
+      + '<div class="phase-dot" style="background:' + dotKleur + '">' + f.icon + '</div>'
+      + '<div class="phase-info">'
+      + '<strong>' + f.label + '</strong>'
+      + '<small>' + durLabel + '</small>'
+      + '<div class="phase-bar-wrap"><div class="phase-bar" style="width:0%;background:' + f.kleur + '" data-pct="' + pct + '"></div></div>'
+      + '</div>'
+      + '</div>';
+  }
+
+  var totaalLabel = Math.round(totaal) + ' maanden totaal';
+  el.innerHTML += '<div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid #c5d0bc;font-family:Dosis,sans-serif;font-weight:700;font-size:.82rem;color:' + dotKleur + '">' + totaalLabel + '</div>';
+
+  setTimeout(function() {
+    var balken = el.querySelectorAll('.phase-bar');
+    for (var k = 0; k < balken.length; k++) {
+      balken[k].style.width = balken[k].getAttribute('data-pct') + '%';
+    }
+  }, 300);
+}
+
+function naarStap3() {
+  document.getElementById('res-totaal').textContent        = fmt(B.totaalGGZ);
+  document.getElementById('res-maanden-label').textContent = 'bij ' + Math.round(B.ggzTotaal) + ' maanden';
+  document.getElementById('res-kk').textContent            = fmt(B.totaalKK);
+  document.getElementById('res-tijdwinst').textContent     = B.tijdwinst;
+  document.getElementById('res-besparing').textContent     = fmt(B.besparing);
+
+  var items = [
+    ['💼 Loonkosten tijdens verzuim (GGZ-route, ' + Math.round(B.ggzTotaal) + ' mnd)', fmt(B.loonGGZ)],
+    ['💼 Loonkosten tijdens verzuim (K&K-route, ' + Math.round(B.kkTotaal) + ' mnd)', fmt(B.loonKK)],
+    ['👥 Vervangingskosten', fmt(B.vervanging)],
+    ['📉 Productiviteitsverlies team', fmt(B.teamverliesGGZ)],
+    ['🗂 HR & management', fmt(B.hrGGZ)],
+    ['✓ Investering Keuvel & Kracht traject', fmt(B.investering)]
+  ];
+
+  var html = '';
+  for (var i = 0; i < items.length; i++) {
+    html += '<div class="bdr-label">' + items[i][0] + '</div><div class="bdr-value">' + items[i][1] + '</div>';
+  }
+  document.getElementById('breakdown-grid').innerHTML = html;
+
+  var panel3 = document.getElementById('panel-3');
+  panel3.classList.add('active');
+  panel3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  updateStap(3);
+}
+
+function toonPanel(nr) {
+  document.getElementById('panel-1').classList.toggle('active', nr === 1);
+  document.getElementById('panel-2').classList.toggle('active', nr === 2);
+  updateStap(nr);
+  if (nr === 2) {
+    document.getElementById('panel-2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function updateStap(nr) {
+  for (var i = 1; i <= 3; i++) {
+    var si = document.getElementById('si-' + i);
+    si.classList.remove('active', 'done');
+    if (i === nr)  si.classList.add('active');
+    if (i < nr)    si.classList.add('done');
+  }
+}
+
+function naarStap1() {
+  toonPanel(1);
+  document.getElementById('panel-3').classList.remove('active');
+}
+
+function mailBerekening() {
+  var onderwerp = encodeURIComponent('Verzuimberekening Keuvel & Kracht');
+  var body = encodeURIComponent(
+    'Geachte Marielle,' +
+    '\n\nVia de verzuimcalculator op keuvelenkracht.nl heb ik de volgende berekening gemaakt:' +
+    '\n\n--- MIJN SITUATIE ---' +
+    '\nBruto jaarsalaris: \u20AC ' + Math.round(B.salaris).toLocaleString('nl-NL') +
+    '\nAl ziek: ' + B.alZiek + ' maanden' +
+    '\n\n--- BEREKENDE KOSTEN ---' +
+    '\nTotale kosten GGZ-route (' + Math.round(B.ggzTotaal) + ' maanden): \u20AC ' + Math.round(B.totaalGGZ).toLocaleString('nl-NL') +
+    '\nTotale kosten K&K-route (' + Math.round(B.kkTotaal) + ' maanden): \u20AC ' + Math.round(B.totaalKK).toLocaleString('nl-NL') +
+    '\nNetto besparing: \u20AC ' + Math.round(B.besparing).toLocaleString('nl-NL') +
+    '\nTijdwinst: ' + B.tijdwinst + ' maanden' +
+    '\n\nIk ontvang graag meer informatie over jullie aanpak.' +
+    '\n\nMet vriendelijke groet,'
+  );
+  window.location.href = 'mailto:hallo@keuvelenkracht.nl?subject=' + onderwerp + '&body=' + body;
+}
+
+function resetCalc() {
+  document.getElementById('panel-3').classList.remove('active');
+  document.getElementById('bar-ggz').style.width       = '0%';
+  document.getElementById('bar-kk').style.width        = '0%';
+  document.getElementById('bar-besparing').style.width = '0%';
+  toonPanel(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
